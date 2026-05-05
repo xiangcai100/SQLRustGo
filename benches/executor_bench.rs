@@ -226,12 +226,10 @@ fn bench_executor_join(c: &mut Criterion) {
     let mut group = c.benchmark_group("executor_join");
 
     group.bench_function("inner_join", |b| {
-        b.iter(|| {
+        b.iter(|| -> sqlrustgo::ExecutionResult {
             engine.execute(
-                "SELECT users.name, orders.amount FROM users INNER JOIN orders ON users.id = orders.user_id"
-                    .to_string(),
-            )
-            .unwrap()
+                parse("SELECT users.name, orders.amount FROM users INNER JOIN orders ON users.id = orders.user_id").unwrap()
+            ).unwrap()
         });
     });
 
